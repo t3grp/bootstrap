@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { AGENT_PANEL, WORKSPACE_FIXTURE, type CustomerRow } from "../lib/fixtures";
 import { Dialog } from "./ui/Dialog";
 
@@ -20,6 +20,7 @@ export function WorkspacePreview() {
     ),
   );
   const [reviewOpen, setReviewOpen] = useState(false);
+  const closeReview = useCallback(() => setReviewOpen(false), []);
 
   const toggleRow = (row: CustomerRow) => {
     setSelected((prev) => {
@@ -187,7 +188,7 @@ export function WorkspacePreview() {
 
       <Dialog
         open={reviewOpen}
-        onClose={() => setReviewOpen(false)}
+        onClose={closeReview}
         label={`${AGENT_PANEL.reviewDialogLabel} — ${AGENT_PANEL.reviewDocument.title}`}
       >
         <p className="concept-label" style={{ marginBottom: 12 }}>
